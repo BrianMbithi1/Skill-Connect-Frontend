@@ -1,0 +1,64 @@
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Familjen Grotesk", "Atkinson Hyperlegible", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --color-paper: #eef1ec;
+  --color-card: #fbfcfa;
+  --color-ink: #16211d;
+  --color-ink-soft: #46524c;
+  --color-ink-mute: #5f6b65;
+  --color-rule: #c9d2cb;
+
+  --color-pine: #1e5e52;
+  --color-pine-deep: #143f37;
+  --color-pine-wash: #ddebe5;
+
+  --color-berry: #b8325a;
+  --color-berry-deep: #8f2243;
+  --color-berry-wash: #f7e1e8;
+
+  --color-ok: #2f7d4a;
+  --color-ok-wash: #dff0e4;
+  --color-wait: #7a5d0e;
+  --color-wait-wash: #f3eace;
+  --color-stop: #b42318;
+  --color-stop-wash: #fbe4e1;
+
+  --radius-box: 3px;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold tracking-tight text-ink; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-berry); outline-offset: 2px; }
+}
+
+@utility eyebrow {
+  @apply font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-ink-mute;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-4 py-2.5 text-sm font-bold transition-colors
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-pine { @apply btn bg-pine text-white hover:bg-pine-deep; }
+@utility btn-berry { @apply btn bg-berry text-white hover:bg-berry-deep; }
+@utility btn-line { @apply btn border border-ink/25 bg-card text-ink hover:border-pine hover:text-pine; }
+@utility card { @apply rounded-[3px] border border-rule bg-card; }
+@utility field {
+  @apply w-full rounded-[3px] border border-rule bg-card px-3 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-mute
+    focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine/25;
+}
+@utility label { @apply mb-1 block text-sm font-bold text-ink-soft; }
+@utility tag {
+  @apply inline-flex items-center gap-1 rounded-[2px] px-1.5 py-0.5 font-mono text-[0.68rem] font-semibold uppercase tracking-wider;
+}
+@utility tag-ok { @apply tag bg-ok-wash text-ok; }
+@utility tag-wait { @apply tag bg-wait-wash text-wait; }
+@utility tag-stop { @apply tag bg-stop-wash text-stop; }
+@utility tag-info { @apply tag bg-pine-wash text-pine-deep; }
+@utility tag-mute { @apply tag bg-rule/60 text-ink-soft; }

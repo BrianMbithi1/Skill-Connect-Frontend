@@ -1,0 +1,39 @@
+{
+  "name": "skill-connect-frontend",
+  "version": "1.0.0",
+  "description": "SkillConnect: find and book mechanics, plumbers and electricians.",
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "vite --mode mock",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ci": "vitest run --coverage"
+  },
+  "type": "module",
+  "dependencies": {
+    "@react-oauth/google": "^0.13.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^4.7.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "jsdom": "^31.3.0",
+    "msw": "^2.15.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "private": true
+}
