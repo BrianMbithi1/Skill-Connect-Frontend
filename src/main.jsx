@@ -1,4 +1,3 @@
-
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
@@ -6,7 +5,8 @@ import App from './App'
 import { USE_MOCKS } from './lib/config'
 import { providers } from './lib/plugins'
 
-// The theme (Godwin, F2). Loaded this way so the app still builds before it exists.
+
+
 import.meta.glob('./index.css', { eager: true })
 
 async function startMocks() {
