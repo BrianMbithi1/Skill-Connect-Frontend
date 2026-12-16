@@ -1,3 +1,4 @@
+// ISSUE F2 · Colours, layout and shared pieces · OWNER Godwin
 import { render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { navFor } from '../../lib/plugins'
@@ -15,7 +16,9 @@ describe('layout (F2)', () => {
   })
 
   // Needs Stephen's login (F4) and Rodha's fake API (F3); skipped until both exist.
-  const ready = Object.keys(import.meta.glob(['../../context/AuthContext.jsx', '../../mocks/server.js'])).length === 2
+  const auth = Object.values(import.meta.glob('../../context/AuthContext.jsx', { eager: true }))[0]
+  const mockApi = Object.values(import.meta.glob('../../mocks/server.js', { eager: true }))[0]
+  const ready = Boolean(auth?.useAuth && mockApi?.server)
   it.skipIf(!ready).each([
     [1, 'customer'],
     [2, 'provider'],
