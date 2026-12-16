@@ -1,9 +1,10 @@
-import { query, request } from './client'
+// ISSUE F7 · Home and browse services · OWNER Brian
+// formatPrice(1500)            → "KES 1,500"
+// formatPrice(800, 'hourly')   → "KES 800 / hr"
+export function formatPrice(price, unit = 'fixed') {
+  return `KES ${Number(price).toLocaleString('en-KE')}${unit === 'hourly' ? ' / hr' : ''}`
+}
 
-export const getCategories = () => request('/categories')
-// params: { category, q, town, max_price, sort, provider_id }
-export const searchServices = (params) => request(`/services${query(params)}`)
-export const getService = (id) => request(`/services/${id}`)
-// params: { category, town, limit }
-export const getProviders = (params) => request(`/providers${query(params)}`)
-export const getProvider = (id) => request(`/providers/${id}`)
+export function initials(name = '') {
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')
+}
