@@ -1,4 +1,14 @@
-
+# ISSUE F1 · Set up the frontend project · OWNER Godwin
+# Every PR: run the tests (fails under 75% coverage).
+# Push to production → test, then a Vercel PREVIEW deploy (a private test link).
+# Push to main       → test, then the live Vercel PRODUCTION deploy.
+#
+# One-time setup (Brian, as repo owner) — Settings → Secrets and variables → Actions → Secrets:
+#   VERCEL_TOKEN       Vercel → Account Settings → Tokens → Create
+#   VERCEL_ORG_ID      } run `npx vercel link` once on a laptop, then copy both
+#   VERCEL_PROJECT_ID  } values from the .vercel/project.json it creates (don't commit that folder)
+# The app's settings (VITE_API_URL, VITE_GOOGLE_CLIENT_ID, VITE_USE_MOCKS) live in
+# Vercel → Project → Settings → Environment Variables; `vercel pull` fetches them.
 name: Test and deploy
 
 on:
@@ -6,15 +16,6 @@ on:
   push:
     branches: [main, production]
   workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   test:
@@ -28,28 +29,21 @@ jobs:
 
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      # main = the live site; production = a preview link for checking before release
+      TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
-      - run: npm ci
+      - run: npm install --global vercel@latest
+      - name: Download the Vercel project settings
+        run: vercel pull --yes --environment=$TARGET --token=${{ secrets.VERCEL_TOKEN }}
       - name: Build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
-          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
-          # No API address set yet? Publish the demo running on the fake API.
-          VITE_USE_MOCKS: ${{ vars.VITE_API_URL == '' && 'true' || 'false' }}
-        run: |
-          npm run build
-          cp dist/index.html dist/404.html   # lets links like /services/plumbing open directly
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
-      - id: deployment
-        uses: actions/deploy-pages@v4
+        run: vercel build ${{ env.TARGET == 'production' && '--prod' || '' }} --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Deploy
+        run: vercel deploy --prebuilt ${{ env.TARGET == 'production' && '--prod' || '' }} --token=${{ secrets.VERCEL_TOKEN }}
