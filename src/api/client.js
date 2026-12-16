@@ -17,7 +17,7 @@ export async function request(path, { method = 'GET', body, form } = {}) {
   const headers = {}
   let payload
   if (form) {
-    payload = new URLSearchParams(form)
+    payload = new URLSearchParams(form).toString() // plain text: works with every fetch, incl. Node 22 in tests
     headers['Content-Type'] = 'application/x-www-form-urlencoded'
   } else if (body !== undefined) {
     payload = JSON.stringify(body)
