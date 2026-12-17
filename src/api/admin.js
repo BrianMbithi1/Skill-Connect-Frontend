@@ -1,5 +1,5 @@
 import { request } from './client'
 
-export const getProvidersByStatus = (verified) => request(`/admin/providers?verified=${verified}`)
-export const setApproval = (id, approved) =>
-  request(`/admin/providers/${id}/verification`, { method: 'PATCH', body: { approved } })
+export const getProviders = () => request('/admin/providers')
+export const setApproval = (id, isVerified) =>
+  request(`/admin/providers/${id}/verification`, { method: 'PATCH', body: { is_verified: isVerified } })

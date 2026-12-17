@@ -30,7 +30,7 @@ export default function Home() {
         <div className="space-y-4">
           <p className="eyebrow">Nairobi · mechanics, plumbers, electricians</p>
           <h1 className="text-4xl leading-[1.05] sm:text-5xl">
-            Something broken? <span className="text-pine">Get it fixed today.</span>
+            Something broken? <span className="text-primary">Get it fixed today.</span>
           </h1>
           <form
             role="search"
@@ -42,10 +42,10 @@ export default function Home() {
           >
             <label htmlFor="home-q" className="sr-only">What do you need fixed?</label>
             <input id="home-q" className="field" placeholder='Try "blocked drain" or "flat tyre"' value={q} onChange={(e) => setQ(e.target.value)} />
-            <button type="submit" className="btn-pine"><Icon name="search" className="h-4 w-4" />Search</button>
+            <button type="submit" className="btn-primary"><Icon name="search" className="h-4 w-4" />Search</button>
           </form>
         </div>
-        <Link to="/services/mechanic" className="flex items-center gap-4 rounded-[3px] border border-berry/30 bg-berry-wash p-4 text-berry-deep hover:border-berry">
+        <Link to="/services/mechanic" className="flex items-center gap-4 rounded-[3px] border border-accent/30 bg-accent-wash p-4 text-accent-deep hover:border-accent">
           <Icon name="siren" className="h-9 w-9" />
           <span>
             <span className="block font-display text-lg font-semibold">Stuck on the road?</span>
@@ -61,8 +61,8 @@ export default function Home() {
         {categories.loading ? <Loading /> : (
           <div className="grid gap-3 sm:grid-cols-3">
             {categories.data?.map((c) => (
-              <Link key={c.id} to={`/services/${c.slug}`} className="card group flex items-center gap-4 p-4 hover:border-pine">
-                <span className="grid h-14 w-14 place-items-center rounded-[3px] bg-pine-wash text-pine group-hover:bg-pine group-hover:text-white">
+              <Link key={c.id} to={`/services/${c.slug}`} className="card group flex items-center gap-4 p-4 hover:border-primary">
+                <span className="grid h-14 w-14 place-items-center rounded-[3px] bg-primary-wash text-primary group-hover:bg-primary group-hover:text-white">
                   <Icon name={c.icon} className="h-8 w-8" />
                 </span>
                 <span>
@@ -90,7 +90,7 @@ export default function Home() {
         <ol className="grid gap-px overflow-hidden rounded-[3px] border border-rule bg-rule sm:grid-cols-3">
           {STEPS.map(([title, text], i) => (
             <li key={title} className="bg-card p-4">
-              <span className="font-mono text-xs text-berry">0{i + 1}</span>
+              <span className="font-mono text-xs text-accent-deep">0{i + 1}</span>
               <p className="font-display text-lg font-semibold">{title}</p>
               <p className="text-sm text-ink-soft">{text}</p>
             </li>

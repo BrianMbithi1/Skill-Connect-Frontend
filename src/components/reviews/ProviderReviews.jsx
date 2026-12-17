@@ -14,7 +14,7 @@ export default function ProviderReviews({ providerId }) {
           {reviews.data.map((r) => (
             <li key={r.id} className="card space-y-2 p-4">
               <p className="flex items-center gap-2">
-                <span className="rounded-[2px] bg-pine px-1.5 py-0.5 font-mono text-sm font-semibold text-white">{r.rating}/5</span>
+                <span className="rounded-[2px] bg-primary px-1.5 py-0.5 font-mono text-sm font-semibold text-white">{r.rating}/5</span>
                 <span className="text-sm font-bold">{SCORE_WORDS[r.rating - 1]}</span>
               </p>
               {r.comment && <p className="text-ink-soft">“{r.comment}”</p>}

@@ -6,7 +6,7 @@ export default function Score({ avg = 0, count = 0, size = 'sm' }) {
       <span className={`font-mono font-semibold ${size === 'lg' ? 'text-lg' : 'text-sm'}`}>{avg.toFixed(1)}</span>
       <span className="inline-flex gap-[2px]" aria-hidden="true">
         {[1, 2, 3, 4, 5].map((n) => (
-          <span key={n} className={`${size === 'lg' ? 'h-2 w-4' : 'h-1.5 w-2.5'} ${n <= filled ? 'bg-pine' : 'bg-rule'}`} />
+          <span key={n} className={`${size === 'lg' ? 'h-2 w-4' : 'h-1.5 w-2.5'} ${n <= filled ? 'bg-primary' : 'bg-rule'}`} />
         ))}
       </span>
       <span className="font-mono text-xs text-ink-mute">{count}</span>
