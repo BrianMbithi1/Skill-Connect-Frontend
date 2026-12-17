@@ -1,6 +1,6 @@
-
 import { request } from './client'
 
+// Every Save button on a page asks for the list at once, so they share one request.
 let inFlight = null
 
 export function getFavourites() {
@@ -8,6 +8,5 @@ export function getFavourites() {
   return inFlight
 }
 
-// target: { provider_id } or { service_id }
 export const addFavourite = (target) => request('/favourites', { method: 'POST', body: target })
 export const removeFavourite = (id) => request(`/favourites/${id}`, { method: 'DELETE' })

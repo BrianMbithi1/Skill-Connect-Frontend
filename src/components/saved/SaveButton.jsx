@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { addFavourite, getFavourites, removeFavourite } from '../../api/favourites'
@@ -27,6 +26,7 @@ export default function SaveButton({ providerId, serviceId, label }) {
     }
   }, [isCustomer, providerId, serviceId])
 
+  // Only customers save things. Logged-out visitors see the button and get sent to log in.
   if (user && !isCustomer) return null
 
   const toggle = async () => {
@@ -54,7 +54,7 @@ export default function SaveButton({ providerId, serviceId, label }) {
       aria-pressed={saved}
       aria-label={`${saved ? 'Remove' : 'Save'} ${label}`}
       className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-1 font-mono text-xs font-semibold uppercase ${
-        saved ? 'border-berry bg-berry-wash text-berry-deep' : 'border-rule bg-card text-ink-soft hover:border-berry hover:text-berry'
+        saved ? 'border-accent bg-accent-wash text-accent-deep' : 'border-rule bg-card text-ink-soft hover:border-accent hover:text-accent-deep'
       }`}
     >
       <Icon name="bookmark" filled={saved} className="h-4 w-4" />

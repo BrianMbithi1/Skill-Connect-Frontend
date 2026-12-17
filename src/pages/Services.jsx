@@ -52,7 +52,7 @@ export default function Services() {
               key={c.slug || 'all'}
               to={`/services${c.slug ? `/${c.slug}` : ''}${keep}`}
               aria-current={on ? 'page' : undefined}
-              className={`inline-flex items-center gap-2 rounded-[3px] border px-3 py-1.5 text-sm font-bold ${on ? 'border-pine bg-pine text-white' : 'border-rule bg-card text-ink-soft hover:border-pine'}`}
+              className={`inline-flex items-center gap-2 rounded-[3px] border px-3 py-1.5 text-sm font-bold ${on ? 'border-primary bg-primary text-white' : 'border-rule bg-card text-ink-soft hover:border-primary'}`}
             >
               <Icon name={c.icon} className="h-4 w-4" />
               {c.name}

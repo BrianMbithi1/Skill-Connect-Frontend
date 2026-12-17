@@ -1,4 +1,3 @@
-
 export const SCORE_WORDS = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent']
 
 export default function ScoreInput({ value, onChange, name = 'score' }) {
@@ -10,7 +9,7 @@ export default function ScoreInput({ value, onChange, name = 'score' }) {
           const n = i + 1
           const on = value >= n
           return (
-            <label key={n} className={`cursor-pointer rounded-[3px] border px-1 py-2 text-center ${on ? 'border-pine bg-pine text-white' : 'border-rule bg-card text-ink-soft'}`}>
+            <label key={n} className={`cursor-pointer rounded-[3px] border px-1 py-2 text-center ${on ? 'border-primary bg-primary text-white' : 'border-rule bg-card text-ink-soft'}`}>
               <input type="radio" name={name} value={n} checked={value === n} onChange={() => onChange(n)} className="sr-only" aria-label={`${n} – ${word}`} />
               <span className="block font-mono text-sm font-semibold">{n}</span>
             </label>
@@ -21,4 +20,3 @@ export default function ScoreInput({ value, onChange, name = 'score' }) {
     </fieldset>
   )
 }
-

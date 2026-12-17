@@ -7,7 +7,7 @@ export default function NotFound() {
     <section className="py-16">
       <p className="eyebrow">Error 404</p>
       <h1 className="mt-2 text-3xl">We couldn't find that page.</h1>
-      <Link to="/" className="btn-pine mt-6">Back to the start</Link>
+      <Link to="/" className="btn-primary mt-6">Back to the start</Link>
     </section>
   )
 }

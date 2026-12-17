@@ -5,7 +5,7 @@ import { fail, needLogin, nextId, now, profileOf, url } from '../util'
 const token = (user) => ({ access_token: `mock-token-${user.id}`, token_type: 'bearer' })
 
 export function meOut(user) {
-  const { password, ...rest } = user // eslint-disable-line no-unused-vars
+  const { password, ...rest } = user
   return { ...rest, has_provider_profile: Boolean(profileOf(user)) }
 }
 

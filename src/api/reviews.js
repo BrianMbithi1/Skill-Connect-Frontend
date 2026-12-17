@@ -1,4 +1,3 @@
-
 import { request } from './client'
 
 export const createReview = (bookingId, data) => request(`/bookings/${bookingId}/review`, { method: 'POST', body: data })

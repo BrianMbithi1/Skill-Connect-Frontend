@@ -9,13 +9,13 @@ const categoryRef = (id) => {
 
 export function providerOut(p) {
   const owner = find(db.users, p.user_id)
-  const { user_id, created_at, ...rest } = p // eslint-disable-line no-unused-vars
+  const { user_id, created_at, ...rest } = p
   return { ...rest, full_name: owner?.full_name ?? null, avatar_url: null }
 }
 
 export function serviceOut(s) {
   const p = find(db.providers, s.provider_id)
-  const { provider_id, category_id, created_at, ...rest } = s // eslint-disable-line no-unused-vars
+  const { provider_id, category_id, created_at, ...rest } = s
   return {
     ...rest,
     category: categoryRef(category_id),
@@ -29,7 +29,7 @@ export function providerDetail(p, includeOff) {
     services: db.services
       .filter((s) => s.provider_id === p.id && (includeOff || s.is_active))
       .map((s) => {
-        const { provider_id, category_id, created_at, ...rest } = s // eslint-disable-line no-unused-vars
+        const { provider_id, category_id, created_at, ...rest } = s
         return { ...rest, category: categoryRef(category_id) }
       }),
   }

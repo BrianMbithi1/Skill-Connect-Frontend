@@ -68,10 +68,10 @@ export default function BookService() {
                 return (
                   <label
                     key={value}
-                    className={`flex cursor-pointer gap-3 rounded-[3px] border p-3 ${on ? (red ? 'border-berry bg-berry-wash' : 'border-pine bg-pine-wash') : 'border-rule bg-card'}`}
+                    className={`flex cursor-pointer gap-3 rounded-[3px] border p-3 ${on ? (red ? 'border-accent bg-accent-wash' : 'border-primary bg-primary-wash') : 'border-rule bg-card'}`}
                   >
                     <input type="radio" name="urgency" value={value} checked={on} onChange={set('urgency')} className="sr-only" />
-                    <Icon name={icon} className={`h-5 w-5 ${red ? 'text-berry' : 'text-pine'}`} />
+                    <Icon name={icon} className={`h-5 w-5 ${red ? 'text-accent-deep' : 'text-primary'}`} />
                     <span>
                       <span className="block font-bold">{title}</span>
                       <span className="text-xs text-ink-soft">{hint}</span>
@@ -96,14 +96,14 @@ export default function BookService() {
             <textarea id="notes" className="field" rows={3} placeholder="e.g. The kitchen sink is completely blocked" value={form.notes} onChange={set('notes')} />
           </div>
           <ErrorMessage error={error} />
-          <button type="submit" className="btn-berry w-full sm:w-auto" disabled={busy}>{busy ? 'Sending…' : 'Send booking request'}</button>
+          <button type="submit" className="btn-accent w-full sm:w-auto" disabled={busy}>{busy ? 'Sending…' : 'Send booking request'}</button>
         </form>
 
         <aside className="card h-fit space-y-3 p-5">
           <p className="eyebrow">Summary</p>
           <p className="font-display text-lg font-semibold">{s.name}</p>
           <p className="text-sm">
-            <Link to={`/providers/${s.provider.id}`} className="font-bold text-pine hover:underline">{s.provider.business_name}</Link>
+            <Link to={`/providers/${s.provider.id}`} className="font-bold text-primary hover:underline">{s.provider.business_name}</Link>
             <span className="font-mono text-xs text-ink-mute"> · {s.provider.town}</span>
           </p>
           <p className="flex items-baseline justify-between border-t border-rule pt-3">

@@ -52,7 +52,7 @@ export default function Account() {
           </div>
           <ErrorMessage error={error} />
           <div className="flex items-center gap-3">
-            <button type="submit" className="btn-pine">Save changes</button>
+            <button type="submit" className="btn-primary">Save changes</button>
             {saved && <span role="status" className="text-sm font-bold text-ok">Saved</span>}
           </div>
         </form>
@@ -62,7 +62,7 @@ export default function Account() {
             <div className="card space-y-2 p-5">
               <h2 className="text-lg">Do you fix things for a living?</h2>
               <p className="text-sm text-ink-soft">Set up a provider profile and start getting jobs from people near you.</p>
-              <Link to="/my-services" className="btn-berry">Offer your services</Link>
+              <Link to="/my-services" className="btn-accent">Offer your services</Link>
             </div>
           )}
           <button

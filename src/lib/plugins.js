@@ -1,9 +1,4 @@
-// Pages and shared pieces are picked up automatically, so a file that is still empty is simply skipped.
-export function optional(modules, name = 'default') {
-  const mod = Object.values(modules)[0]
-  return mod?.[name] ?? null
-}
-
+// Every file in pages/ that exports a `route` becomes a page, so adding a page doesn't mean editing App.jsx.
 const pageModules = import.meta.glob(['../pages/*.jsx', '!../pages/*.test.jsx'], { eager: true })
 
 export const pages = Object.values(pageModules)

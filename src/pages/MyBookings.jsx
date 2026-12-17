@@ -2,17 +2,15 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { changeStatus, getBookings } from '../api/bookings'
 import BookingCard from '../components/bookings/BookingCard'
+import ReviewForm from '../components/reviews/ReviewForm'
 import { EmptyState, ErrorMessage, Loading, PageHead } from '../components/ui/Feedback'
 import { useFetch } from '../hooks/useFetch'
-import { optional } from '../lib/plugins'
 
 export const route = {
   path: '/bookings',
   access: ['customer'],
   nav: { label: 'Bookings', icon: 'clipboard', order: 30, for: ['customer'] },
 }
-
-const ReviewForm = optional(import.meta.glob('../components/reviews/ReviewForm.jsx', { eager: true }))
 
 function CancelButton({ onConfirm }) {
   const [asking, setAsking] = useState(false)
@@ -55,7 +53,7 @@ export default function MyBookings() {
       <div role="tablist" className="mb-4 flex gap-1 border-b border-rule">
         {[['active', 'Active'], ['past', 'Past']].map(([key, label]) => (
           <button key={key} role="tab" aria-selected={tab === key} onClick={() => setTab(key)}
-            className={`-mb-px border-b-[3px] px-4 py-2 text-sm font-bold ${tab === key ? 'border-pine text-pine' : 'border-transparent text-ink-mute'}`}>
+            className={`-mb-px border-b-[3px] px-4 py-2 text-sm font-bold ${tab === key ? 'border-primary text-primary' : 'border-transparent text-ink-mute'}`}>
             {label}
           </button>
         ))}
@@ -66,13 +64,13 @@ export default function MyBookings() {
           {list.data.map((b) => (
             <BookingCard key={b.id} booking={b} viewer="customer">
               {b.next_steps.includes('cancelled') && <CancelButton onConfirm={() => cancel(b.id)} />}
-              {b.status === 'completed' && (b.reviewed ? <span className="tag-ok">Reviewed</span> : ReviewForm && <ReviewForm booking={b} onDone={list.reload} />)}
+              {b.status === 'completed' && (b.reviewed ? <span className="tag-ok">Reviewed</span> : <ReviewForm booking={b} onDone={list.reload} />)}
             </BookingCard>
           ))}
         </div>
       ) : (
         <EmptyState title={tab === 'active' ? 'No active bookings' : 'No past bookings'}>
-          <Link to="/services" className="font-bold text-pine underline">Find a service</Link>
+          <Link to="/services" className="font-bold text-primary underline">Find a service</Link>
         </EmptyState>
       )}
     </>

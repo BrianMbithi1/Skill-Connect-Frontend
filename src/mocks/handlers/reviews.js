@@ -1,4 +1,3 @@
-
 import { http, HttpResponse } from 'msw'
 import { db } from '../data'
 import { fail, find, needLogin, nextId, now, url } from '../util'
@@ -29,7 +28,7 @@ export const handlers = [
   }),
 
   http.get(url('/providers/:id/reviews'), ({ params }) => {
-    if (!find(db.providers, params.id)) return fail(404, 'ProviderProfile not found')
+    if (!find(db.providers, params.id)) return fail(404, 'Provider not found')
     const rows = db.reviews.filter((r) => r.provider_id === Number(params.id)).sort((a, b) => b.created_at.localeCompare(a.created_at))
     return HttpResponse.json(rows.map(out))
   }),
