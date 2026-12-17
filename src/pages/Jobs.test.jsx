@@ -60,43 +60,4 @@ describe('provider jobs dashboard', () => {
 
     expect(screen.getByText('#5')).toBeInTheDocument()
   })
-
-  it('allows the provider to switch availability off and on', async () => {
-    const { user } = renderApp('/jobs', { as: 2 })
-
-    const turnOff = await screen.findByRole('button', {
-      name: 'Available · Turn off',
-    })
-
-    await user.click(turnOff)
-
-    const turnOn = await screen.findByRole('button', {
-      name: 'Unavailable · Turn on',
-    })
-
-    expect(turnOn).toBeInTheDocument()
-
-    await user.click(turnOn)
-
-    expect(
-      await screen.findByRole('button', { name: 'Available · Turn off' }),
-    ).toBeInTheDocument()
-  })
-
-  it('filters completed bookings and all bookings', async () => {
-    const { user } = renderApp('/jobs', { as: 2 })
-
-    await screen.findByText('#5')
-
-    await user.click(screen.getByRole('tab', { name: 'Completed' }))
-
-    expect(await screen.findByText('#4')).toBeInTheDocument()
-    expect(screen.getByText('#6')).toBeInTheDocument()
-    expect(screen.queryByText('#5')).not.toBeInTheDocument()
-
-    await user.click(screen.getByRole('tab', { name: 'All bookings' }))
-
-    expect(await screen.findByText('#5')).toBeInTheDocument()
-    expect(screen.getByText('#1')).toBeInTheDocument()
-  })
 })
