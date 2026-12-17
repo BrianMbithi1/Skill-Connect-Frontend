@@ -1,15 +1,14 @@
-
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll } from 'vitest'
+import { resetDb } from '../mocks/data'
+import { server } from '../mocks/server'
 
-const mocks = Object.values(import.meta.glob('../mocks/server.js', { eager: true }))[0]
-
-beforeAll(() => mocks?.server.listen({ onUnhandledRequest: 'error' }))
+beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
 afterEach(() => {
   cleanup()
-  mocks?.server.resetHandlers()
-  mocks?.resetMocks()
+  server.resetHandlers()
+  resetDb()
   localStorage.clear()
 })
-afterAll(() => mocks?.server.close())
+afterAll(() => server.close())
