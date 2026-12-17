@@ -21,7 +21,7 @@ export default defineConfig({
     include: filledTestFiles(),
     setupFiles: './src/test/setup.js',
     env: { VITE_GOOGLE_CLIENT_ID: 'test-client-id' },
-    coverage: {c:\Users\HP\AppData\Local\Temp\vite.config (1).js
+    coverage: {
       provider: 'v8',
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/main.jsx', 'src/mocks/**', 'src/test/**'],
