@@ -1,6 +1,3 @@
-// ISSUE F7 · Home and browse services · OWNER Brian
-// formatPrice(1500)            → "KES 1,500"
-// formatPrice(800, 'hourly')   → "KES 800 / hr"
 export function formatPrice(price, unit = 'fixed') {
   return `KES ${Number(price).toLocaleString('en-KE')}${unit === 'hourly' ? ' / hr' : ''}`
 }

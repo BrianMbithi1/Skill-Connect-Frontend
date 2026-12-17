@@ -5,7 +5,6 @@ import { GOOGLE_CLIENT_ID, TOKEN_KEY } from '../lib/config'
 
 const AuthContext = createContext({ user: null, loading: false })
 
-/** Where to send someone after they log in. */
 export function homeFor(user) {
   if (user?.role === 'admin') return '/admin/providers'
   if (user?.role === 'provider') return user.has_provider_profile ? '/jobs' : '/my-services'
@@ -27,7 +26,7 @@ export function AuthProvider({ children }) {
     return me
   }, [])
 
-  // On page load: if a token was saved, find out who it belongs to.
+  // If a token was saved last time, find out who it belongs to.
   useEffect(() => {
     if (!localStorage.getItem(TOKEN_KEY)) return
     refresh()
@@ -35,7 +34,7 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [refresh, logout])
 
-  // Save the token, then load the user BEFORE returning, so pages can redirect safely.
+  // Load the user before returning, so the page knows where to send them next.
   const acceptToken = useCallback(
     async ({ access_token }) => {
       localStorage.setItem(TOKEN_KEY, access_token)

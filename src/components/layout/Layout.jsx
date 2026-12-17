@@ -1,8 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
-import { navFor, optional } from '../../lib/plugins'
+import { useAuth } from '../../context/AuthContext'
+import { navFor } from '../../lib/plugins'
 import Icon from '../ui/Icon'
-
-const useAuth = optional(import.meta.glob('../../context/AuthContext.jsx', { eager: true }), 'useAuth') ?? (() => ({ user: null }))
 
 export function Logo() {
   return (
@@ -52,7 +51,6 @@ export default function Layout() {
         SkillConnect · mechanics, plumbers and electricians you can trust
       </footer>
 
-      {/* Phone tab bar */}
       <nav
         aria-label="Tabs"
         className="fixed inset-x-0 bottom-0 z-20 grid border-t border-rule bg-card md:hidden"

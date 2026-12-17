@@ -11,7 +11,7 @@ export const route = {
   nav: { label: 'Log in', icon: 'badge', order: 90, for: ['guest'] },
 }
 
-/** Shared by Login and Register: run an auth action, then go to the right page. */
+// Login and Register both use this to log someone in and send them to the right page.
 export function useAuthSubmit() {
   const navigate = useNavigate()
   const location = useLocation()

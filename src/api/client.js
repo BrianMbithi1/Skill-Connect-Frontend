@@ -17,7 +17,7 @@ export async function request(path, { method = 'GET', body, form } = {}) {
   const headers = {}
   let payload
   if (form) {
-    payload = new URLSearchParams(form).toString() // plain text: works with every fetch, incl. Node 22 in tests
+    payload = new URLSearchParams(form).toString()
     headers['Content-Type'] = 'application/x-www-form-urlencoded'
   } else if (body !== undefined) {
     payload = JSON.stringify(body)
@@ -33,7 +33,7 @@ export async function request(path, { method = 'GET', body, form } = {}) {
   return data
 }
 
-/** {q: 'drain', town: ''} → "?q=drain" (empty values are left out) */
+// Builds "?q=drain&town=..." and leaves out empty values.
 export function query(params = {}) {
   const kept = Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== '')
   return kept.length ? `?${new URLSearchParams(kept)}` : ''

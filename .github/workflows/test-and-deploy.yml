@@ -1,14 +1,6 @@
-# ISSUE F1 · Set up the frontend project · OWNER Godwin
-# Every PR: run the tests (fails under 75% coverage).
-# Push to production → test, then a Vercel PREVIEW deploy (a private test link).
-# Push to main       → test, then the live Vercel PRODUCTION deploy.
-#
-# One-time setup (Brian, as repo owner) — Settings → Secrets and variables → Actions → Secrets:
-#   VERCEL_TOKEN       Vercel → Account Settings → Tokens → Create
-#   VERCEL_ORG_ID      } run `npx vercel link` once on a laptop, then copy both
-#   VERCEL_PROJECT_ID  } values from the .vercel/project.json it creates (don't commit that folder)
-# The app's settings (VITE_API_URL, VITE_GOOGLE_CLIENT_ID, VITE_USE_MOCKS) live in
-# Vercel → Project → Settings → Environment Variables; `vercel pull` fetches them.
+# Every pull request runs the tests.
+# A push to production also makes a Vercel preview, and a push to main updates the live site.
+# Needs these GitHub secrets: VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID.
 name: Test and deploy
 
 on:
@@ -34,7 +26,6 @@ jobs:
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-      # main = the live site; production = a preview link for checking before release
       TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
     steps:
       - uses: actions/checkout@v4
