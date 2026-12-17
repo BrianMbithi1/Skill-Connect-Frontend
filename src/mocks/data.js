@@ -1,17 +1,6 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// ISSUE F3 · Fake API for testing · OWNER Rodha
-// The fake database behind the fake API. It matches the backend's demo data.
-// Log in as anyone with password "password123", or in tests: renderApp(path, { as: id })
-//
-//   1 Brian Mbithi  — customer (has bookings and a saved provider)
-//   2 Juma Mwangi   — provider: Juma Plumbing Works      (profile 1)
-//   3 Peter Otieno  — provider: Otieno Auto Rescue       (profile 2)
-//   4 Grace Wanjiku — provider: Wanjiku Electricals      (profile 3)
-//   5 John Kamau    — provider: Kamau Motors, NOT approved yet (profile 4)
-//   6 Stephen Admin — admin
-//   7 Amina Kariuki — customer
-//   8 Joy Achieng   — customer with nothing yet (good for "become a provider")
-// ─────────────────────────────────────────────────────────────────────────────
+// The fake database used in tests and in mock mode. Everyone's password is "password123".
+// Users: 1 Brian (customer), 2 Juma, 3 Otieno and 4 Wanjiku (providers), 5 Kamau (provider, not approved yet),
+// 6 Stephen (admin), 7 Amina (customer), 8 Joy (new customer with nothing yet).
 const t = (day, hour) => `2026-12-${String(day).padStart(2, '0')}T${String(hour).padStart(2, '0')}:00:00Z`
 const person = (id, full_name, email, role, extra = {}) => ({
   id, full_name, email, role, phone: null, avatar_url: null, auth_provider: 'local', password: 'password123', created_at: t(1, 9), ...extra,
@@ -67,5 +56,4 @@ const seed = () => ({
 
 export const db = seed()
 
-/** Put the fake database back to the start (runs after every test). */
 export const resetDb = () => Object.assign(db, seed())

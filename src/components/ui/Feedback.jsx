@@ -1,4 +1,3 @@
-
 export function PageHead({ eyebrow, title, children }) {
   return (
     <header className="mb-6 space-y-2 border-b border-rule pb-5">

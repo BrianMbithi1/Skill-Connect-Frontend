@@ -78,7 +78,7 @@ export const handlers = [
   }),
 
   http.get(url('/providers/:id'), ({ params }) => {
-    if (params.id === 'me') return undefined // not handled here: falls through to myServices.js
+    if (params.id === 'me') return undefined // /providers/me is handled in myServices.js
     const p = find(db.providers, params.id)
     return p?.is_verified ? HttpResponse.json(providerDetail(p, false)) : fail(404, 'Provider not found')
   }),

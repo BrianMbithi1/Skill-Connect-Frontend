@@ -27,7 +27,7 @@ export const handlers = [
   }),
 
   http.post(url('/auth/google'), async ({ request }) => {
-    const { credential } = await request.json()
+    const { id_token: credential } = await request.json()
     if (!credential?.startsWith('good-')) return fail(401, 'Google sign-in failed. Please try again.')
     const name = credential.slice(5)
     let user = db.users.find((u) => u.email === `${name}@gmail.com`)
