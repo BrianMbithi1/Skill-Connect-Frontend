@@ -1,99 +1,52 @@
-import { useEffect, useState } from 'react'
-import {
-  changeStatus,
-  getBookings,
-  setAvailability as updateAvailability,
-} from '../api/bookings'
+import { useState } from 'react'
+import { changeStatus, getBookings, setAvailability } from '../api/bookings'
 import { getMyProfile } from '../api/myServices'
 import BookingCard from '../components/bookings/BookingCard'
-import {
-  EmptyState,
-  ErrorMessage,
-  Loading,
-  PageHead,
-} from '../components/ui/Feedback'
+import { EmptyState, ErrorMessage, Loading, PageHead } from '../components/ui/Feedback'
 import { useFetch } from '../hooks/useFetch'
 
 export const route = {
   path: '/jobs',
   access: ['provider'],
-  nav: {
-    label: 'My jobs',
-    icon: 'clipboard',
-    order: 30,
-    for: ['provider'],
-  },
+  nav: { label: 'My jobs', icon: 'clipboard', order: 30, for: ['provider'] },
 }
 
-const tabs = [
-  ['requests', 'New requests'],
-  ['active', 'Active jobs'],
-  ['completed', 'Completed'],
-  ['all', 'All bookings'],
+const TABS = [
+  ['requests', 'New requests', ['pending'], 'No new requests'],
+  ['active', 'Active jobs', ['accepted', 'in_progress'], 'No active jobs'],
+  ['completed', 'Completed', ['completed', 'declined', 'cancelled'], 'No completed jobs yet'],
+  ['all', 'All bookings', null, 'No bookings yet'],
 ]
 
+const ACTIONS = {
+  accepted: 'Accept request',
+  declined: 'Decline request',
+  in_progress: 'Start job',
+  completed: 'Mark as completed',
+}
+
 export default function Jobs() {
-  const dashboard = useFetch(
-    async () => {
-      const [bookings, profile] = await Promise.all([
-        getBookings('all'),
-        getMyProfile(),
-      ])
-      return { bookings, profile }
-    },
-    [],
-  )
-
+  const bookings = useFetch(() => getBookings('all'))
+  const profile = useFetch(() => getMyProfile())
   const [tab, setTab] = useState('requests')
-  const [availability, setAvailability] = useState(null)
   const [error, setError] = useState(null)
-  const [busy, setBusy] = useState(null)
+  const [busy, setBusy] = useState(false)
 
-  useEffect(() => {
-    if (dashboard.data?.profile) {
-      setAvailability(dashboard.data.profile.is_available)
-    }
-  }, [dashboard.data])
+  const all = bookings.data ?? []
+  const count = (statuses) => all.filter((b) => statuses.includes(b.status)).length
+  const [, , statuses, emptyTitle] = TABS.find(([key]) => key === tab)
+  const shown = statuses ? all.filter((b) => statuses.includes(b.status)) : all
+  const available = profile.data?.is_available
 
-  const bookings = dashboard.data?.bookings ?? []
-
-  const filtered = bookings.filter((booking) => {
-    if (tab === 'requests') return booking.status === 'pending'
-    if (tab === 'active') {
-      return ['accepted', 'in_progress'].includes(booking.status)
-    }
-    if (tab === 'completed') {
-      return ['completed', 'declined', 'cancelled'].includes(booking.status)
-    }
-    return true
-  })
-
-  const updateBooking = async (id, status) => {
+  const run = async (action) => {
     setError(null)
-    setBusy(id)
-
+    setBusy(true)
     try {
-      await changeStatus(id, status)
-      dashboard.reload()
+      await action()
     } catch (err) {
       setError(err)
     } finally {
-      setBusy(null)
-    }
-  }
-
-  const toggleAvailability = async () => {
-    setError(null)
-    setBusy('availability')
-
-    try {
-      const result = await updateAvailability(!availability)
-      setAvailability(result.is_available)
-      dashboard.reload()
-    } catch (err) {
-      setError(err)
-    } finally {
-      setBusy(null)
+      setBusy(false)
     }
   }
 
@@ -105,149 +58,55 @@ export default function Jobs() {
         <div>
           <h2 className="font-display text-lg font-bold">Availability</h2>
           <p className="text-sm text-ink-soft">
-            {availability === null
-              ? 'Loading your availability...'
-              : availability
-                ? 'Customers can find and book your services.'
-                : 'Your services are temporarily unavailable for new bookings.'}
+            {available === undefined ? 'Loading…' : available ? 'Customers can find and book your services.' : 'You are not taking new bookings right now.'}
           </p>
         </div>
-
         <button
           type="button"
-          className={`btn ${availability ? 'bg-ok text-white' : 'btn-line'}`}
-          onClick={toggleAvailability}
-          disabled={availability === null || busy !== null}
-          aria-pressed={Boolean(availability)}
+          className={`btn ${available ? 'bg-ok text-white' : 'btn-line'}`}
+          onClick={() => run(async () => { await setAvailability(!available); profile.reload() })}
+          disabled={available === undefined || busy}
+          aria-pressed={Boolean(available)}
         >
-          {busy === 'availability'
-            ? 'Updating...'
-            : availability
-              ? 'Available · Turn off'
-              : 'Unavailable · Turn on'}
+          {available ? 'Available · Turn off' : 'Unavailable · Turn on'}
         </button>
       </section>
 
-      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <div className="card p-3">
-          <p className="text-xs font-bold text-ink-mute">New requests</p>
-          <p className="font-display text-2xl font-bold">
-            {bookings.filter((b) => b.status === 'pending').length}
-          </p>
-        </div>
-
-        <div className="card p-3">
-          <p className="text-xs font-bold text-ink-mute">Active jobs</p>
-          <p className="font-display text-2xl font-bold">
-            {bookings.filter((b) => ['accepted', 'in_progress'].includes(b.status)).length}
-          </p>
-        </div>
-
-        <div className="card col-span-2 p-3 sm:col-span-1">
-          <p className="text-xs font-bold text-ink-mute">Completed jobs</p>
-          <p className="font-display text-2xl font-bold">
-            {bookings.filter((b) => b.status === 'completed').length}
-          </p>
-        </div>
+      <div className="mb-4 grid grid-cols-3 gap-3">
+        {[['New requests', ['pending']], ['Active jobs', ['accepted', 'in_progress']], ['Completed jobs', ['completed']]].map(([label, s]) => (
+          <div key={label} className="card p-3">
+            <p className="text-xs font-bold text-ink-mute">{label}</p>
+            <p className="font-display text-2xl font-bold">{count(s)}</p>
+          </div>
+        ))}
       </div>
 
-      <div
-        role="tablist"
-        aria-label="Booking categories"
-        className="mb-4 flex flex-wrap gap-1 border-b border-rule"
-      >
-        {tabs.map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
-            className={`-mb-px border-b-[3px] px-3 py-2 text-sm font-bold ${
-              tab === key
-                ? 'border-pine text-pine'
-                : 'border-transparent text-ink-mute'
-            }`}
-          >
+      <div role="tablist" className="mb-4 flex flex-wrap gap-1 border-b border-rule">
+        {TABS.map(([key, label]) => (
+          <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)}
+            className={`-mb-px border-b-[3px] px-3 py-2 text-sm font-bold ${tab === key ? 'border-primary text-primary' : 'border-transparent text-ink-mute'}`}>
             {label}
           </button>
         ))}
       </div>
 
-      <ErrorMessage error={error || dashboard.error} />
-
-      {dashboard.loading ? (
-        <Loading />
-      ) : filtered.length ? (
+      <ErrorMessage error={error || bookings.error} />
+      {bookings.loading ? <Loading /> : shown.length ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((booking) => (
-            <BookingCard
-              key={booking.id}
-              booking={booking}
-              viewer="provider"
-            >
-              {booking.next_steps.includes('accepted') && (
-                <button
-                  type="button"
-                  className="btn w-full"
-                  disabled={busy !== null}
-                  onClick={() => updateBooking(booking.id, 'accepted')}
-                >
-                  {busy === booking.id ? 'Updating...' : 'Accept request'}
+          {shown.map((b) => (
+            <BookingCard key={b.id} booking={b} viewer="provider">
+              {b.next_steps.map((step) => (
+                <button key={step} type="button" disabled={busy}
+                  className={`${step === 'declined' ? 'btn-line' : 'btn-primary'} w-full`}
+                  onClick={() => run(async () => { await changeStatus(b.id, step); bookings.reload() })}>
+                  {ACTIONS[step]}
                 </button>
-              )}
-
-              {booking.next_steps.includes('declined') && (
-                <button
-                  type="button"
-                  className="btn-line w-full"
-                  disabled={busy !== null}
-                  onClick={() => updateBooking(booking.id, 'declined')}
-                >
-                  Decline request
-                </button>
-              )}
-
-              {booking.next_steps.includes('in_progress') && (
-                <button
-                  type="button"
-                  className="btn w-full"
-                  disabled={busy !== null}
-                  onClick={() => updateBooking(booking.id, 'in_progress')}
-                >
-                  Start job
-                </button>
-              )}
-
-              {booking.next_steps.includes('completed') && (
-                <button
-                  type="button"
-                  className="btn w-full"
-                  disabled={busy !== null}
-                  onClick={() => updateBooking(booking.id, 'completed')}
-                >
-                  Mark as completed
-                </button>
-              )}
+              ))}
             </BookingCard>
           ))}
         </div>
       ) : (
-        <EmptyState
-          title={
-            tab === 'requests'
-              ? 'No new requests'
-              : tab === 'active'
-                ? 'No active jobs'
-                : tab === 'completed'
-                  ? 'No completed jobs yet'
-                  : 'No bookings yet'
-          }
-        >
-          <p className="text-sm text-ink-soft">
-            New customer bookings will appear here.
-          </p>
-        </EmptyState>
+        <EmptyState title={emptyTitle}>New customer bookings will show up here.</EmptyState>
       )}
     </>
   )

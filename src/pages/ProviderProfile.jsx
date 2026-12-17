@@ -2,15 +2,13 @@ import { Link, useParams } from 'react-router-dom'
 import { getProvider } from '../api/catalogue'
 import { formatPrice, initials } from '../components/catalogue/format'
 import Score from '../components/catalogue/Score'
+import ProviderReviews from '../components/reviews/ProviderReviews'
+import SaveButton from '../components/saved/SaveButton'
 import { EmptyState, ErrorMessage, Loading } from '../components/ui/Feedback'
 import Icon from '../components/ui/Icon'
 import { useFetch } from '../hooks/useFetch'
-import { optional } from '../lib/plugins'
 
 export const route = { path: '/providers/:id', access: 'public' }
-
-const SaveButton = optional(import.meta.glob('../components/saved/SaveButton.jsx', { eager: true }))
-const ProviderReviews = optional(import.meta.glob('../components/reviews/ProviderReviews.jsx', { eager: true }))
 
 export default function ProviderProfile() {
   const { id } = useParams()
@@ -30,7 +28,7 @@ export default function ProviderProfile() {
   return (
     <div className="space-y-8">
       <header className="grid gap-4 border-b border-rule pb-6 sm:grid-cols-[auto_1fr_auto] sm:items-center">
-        <span className="grid h-20 w-20 place-items-center rounded-[3px] bg-pine font-mono text-2xl font-semibold text-berry-wash">
+        <span className="grid h-20 w-20 place-items-center rounded-[3px] bg-primary font-mono text-2xl font-semibold text-accent">
           {initials(p.business_name)}
         </span>
         <div className="space-y-1">
@@ -41,7 +39,7 @@ export default function ProviderProfile() {
             <Score avg={p.rating_avg} count={p.rating_count} size="lg" />
           </div>
         </div>
-        {SaveButton && <SaveButton providerId={p.id} label={p.business_name} />}
+        <SaveButton providerId={p.id} label={p.business_name} />
       </header>
 
       {(p.bio || p.full_name) && (
@@ -64,7 +62,7 @@ export default function ProviderProfile() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="font-mono font-semibold">{formatPrice(s.price, s.price_unit)}</span>
-                  <Link to={`/book/${s.id}`} className="btn-berry" aria-label={`Book ${s.name}`}>Book</Link>
+                  <Link to={`/book/${s.id}`} className="btn-accent" aria-label={`Book ${s.name}`}>Book</Link>
                 </div>
               </li>
             ))}
@@ -74,7 +72,7 @@ export default function ProviderProfile() {
         )}
       </section>
 
-      {ProviderReviews && <ProviderReviews providerId={p.id} />}
+      <ProviderReviews providerId={p.id} />
     </div>
   )
 }

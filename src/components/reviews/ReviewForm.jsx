@@ -9,7 +9,7 @@ export default function ReviewForm({ booking, onDone }) {
   const [comment, setComment] = useState('')
   const [error, setError] = useState(null)
 
-  if (!open) return <button className="btn-pine w-full" onClick={() => setOpen(true)}>Rate this job</button>
+  if (!open) return <button className="btn-primary w-full" onClick={() => setOpen(true)}>Rate this job</button>
 
   const submit = async (e) => {
     e.preventDefault()
@@ -31,7 +31,7 @@ export default function ReviewForm({ booking, onDone }) {
         <textarea id={`comment-${booking.id}`} className="field" rows={2} value={comment} onChange={(e) => setComment(e.target.value)} />
       </div>
       <ErrorMessage error={error} />
-      <button type="submit" className="btn-pine w-full">Send review</button>
+      <button type="submit" className="btn-primary w-full">Send review</button>
     </form>
   )
 }

@@ -23,17 +23,17 @@ export default function BookingCard({ booking: b, viewer = 'customer', children 
   const [cls, label] = STATUS[b.status]
   const other = viewer === 'customer' ? b.provider.business_name : b.customer.full_name
   return (
-    <article className={`card flex flex-col ${b.urgency === 'emergency' && ['pending', 'accepted'].includes(b.status) ? 'border-berry' : ''}`}>
+    <article className={`card flex flex-col ${b.urgency === 'emergency' && ['pending', 'accepted'].includes(b.status) ? 'border-accent' : ''}`}>
       <div className="flex items-center justify-between gap-2 border-b border-rule px-4 py-2">
         <span className={cls}>{label}</span>
         <span className="font-mono text-xs text-ink-mute">#{b.id}</span>
       </div>
       <div className="space-y-2 p-4">
         <h3 className="text-lg leading-snug">{b.service.name}</h3>
-        <p className="text-sm font-bold text-pine">{other}</p>
+        <p className="text-sm font-bold text-primary">{other}</p>
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-          <dt className="text-ink-mute"><Icon name={b.urgency === 'emergency' ? 'siren' : 'clock'} className={`h-4 w-4 ${b.urgency === 'emergency' ? 'text-berry' : ''}`} /></dt>
-          <dd className={b.urgency === 'emergency' ? 'font-bold text-berry' : ''}>{when(b)}</dd>
+          <dt className="text-ink-mute"><Icon name={b.urgency === 'emergency' ? 'siren' : 'clock'} className={`h-4 w-4 ${b.urgency === 'emergency' ? 'text-accent-deep' : ''}`} /></dt>
+          <dd className={b.urgency === 'emergency' ? 'font-bold text-accent-deep' : ''}>{when(b)}</dd>
           <dt className="text-ink-mute"><Icon name="target" className="h-4 w-4" /></dt>
           <dd>{b.address}</dd>
           {viewer === 'provider' && b.customer.phone && b.status !== 'pending' && (

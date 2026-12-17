@@ -4,8 +4,8 @@ import Score from './Score'
 
 export default function ProviderCard({ provider }) {
   return (
-    <Link to={`/providers/${provider.id}`} className="card flex items-center gap-3 p-3 hover:border-pine">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[3px] bg-pine-wash font-mono text-sm font-semibold text-pine-deep">
+    <Link to={`/providers/${provider.id}`} className="card flex items-center gap-3 p-3 hover:border-primary">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[3px] bg-primary-wash font-mono text-sm font-semibold text-primary-deep">
         {initials(provider.business_name)}
       </span>
       <span className="min-w-0 flex-1">

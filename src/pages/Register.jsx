@@ -23,7 +23,7 @@ export default function Register() {
     <AuthFrame
       eyebrow="Join SkillConnect"
       title="Create your account"
-      footer={<>Already have an account? <Link to="/login" className="font-bold text-pine underline">Log in</Link></>}
+      footer={<>Already have an account? <Link to="/login" className="font-bold text-primary underline">Log in</Link></>}
     >
       <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); run(() => register(form)) }}>
         <fieldset className="grid gap-2 sm:grid-cols-2">
@@ -31,7 +31,7 @@ export default function Register() {
           {ROLES.map(([value, title, hint]) => (
             <label
               key={value}
-              className={`cursor-pointer rounded-[3px] border p-3 ${form.role === value ? 'border-pine bg-pine-wash' : 'border-rule bg-card'}`}
+              className={`cursor-pointer rounded-[3px] border p-3 ${form.role === value ? 'border-primary bg-primary-wash' : 'border-rule bg-card'}`}
             >
               <input type="radio" name="role" value={value} checked={form.role === value} onChange={set('role')} className="sr-only" />
               <span className="block font-bold">{title}</span>
@@ -53,7 +53,7 @@ export default function Register() {
           <p className="mt-1 font-mono text-xs text-ink-mute">At least 8 characters</p>
         </div>
         <ErrorMessage error={error} />
-        <button type="submit" className="btn-berry w-full" disabled={busy}>{busy ? 'Creating account…' : 'Create account'}</button>
+        <button type="submit" className="btn-accent w-full" disabled={busy}>{busy ? 'Creating account…' : 'Create account'}</button>
       </form>
       <GoogleButton onCredential={(c) => run(() => googleLogin(c))} onError={setError} />
     </AuthFrame>

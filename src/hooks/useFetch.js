@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 
 export function useFetch(loader, deps = []) {
   const [state, setState] = useState({ data: null, loading: true, error: null })
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const run = useCallback(loader, deps)
 
   const reload = useCallback(() => {

@@ -13,7 +13,7 @@ export function Loading({ label = 'Loading' }) {
     <div role="status" className="flex items-center gap-3 py-10 font-mono text-sm text-ink-mute">
       <span className="inline-flex gap-1" aria-hidden="true">
         {[0, 1, 2].map((i) => (
-          <span key={i} className="h-2 w-2 animate-pulse bg-pine" style={{ animationDelay: `${i * 150}ms` }} />
+          <span key={i} className="h-2 w-2 animate-pulse bg-primary" style={{ animationDelay: `${i * 150}ms` }} />
         ))}
       </span>
       {label}…

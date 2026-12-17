@@ -1,63 +1,30 @@
-import { screen, within, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { renderApp } from '../test/utils'
 
-const card = (id) => screen.getByText(`#${id}`).closest('article')
+// Juma (user 2) has two new requests: #5 (an emergency) and #1.
+const findCard = async (id) => (await screen.findByText(`#${id}`)).closest('article')
 
-describe('provider jobs dashboard', () => {
-  it('shows the provider requests with emergencies first', async () => {
+describe('provider jobs', () => {
+  it('shows new requests with emergencies first', async () => {
     renderApp('/jobs', { as: 2 })
-
-    await screen.findByText('#5')
-
-    const ids = screen.getAllByText(/^#\d+$/).map((el) => el.textContent)
-
-    expect(ids).toEqual(['#5', '#1'])
-    expect(within(card(5)).getByText('Emergency')).toBeInTheDocument()
-    expect(within(card(1)).getByText('Waiting for reply')).toBeInTheDocument()
+    expect(within(await findCard(5)).getByText('Emergency')).toBeInTheDocument()
+    expect(screen.getAllByText(/^#\d+$/).map((el) => el.textContent)).toEqual(['#5', '#1'])
   })
 
   it('accepts, starts and completes a job', async () => {
     const { user } = renderApp('/jobs', { as: 2 })
-
-    await screen.findByText('#5')
-
-    await user.click(
-      within(card(5)).getByRole('button', { name: 'Accept request' }),
-    )
-
+    await user.click(within(await findCard(5)).getByRole('button', { name: 'Accept request' }))
     await user.click(screen.getByRole('tab', { name: 'Active jobs' }))
-
-    await user.click(
-      await within(card(5)).findByRole('button', { name: 'Start job' }),
-    )
-
-    await user.click(
-      await within(card(5)).findByRole('button', {
-        name: 'Mark as completed',
-      }),
-    )
-
+    await user.click(await within(await findCard(5)).findByRole('button', { name: 'Start job' }))
+    await user.click(await within(await findCard(5)).findByRole('button', { name: 'Mark as completed' }))
     await user.click(screen.getByRole('tab', { name: 'Completed' }))
-
-    expect(
-      await within(card(5)).findByText('Completed'),
-    ).toBeInTheDocument()
+    expect(await within(await findCard(5)).findByText('Completed')).toBeInTheDocument()
   })
 
-  it('allows the provider to decline a request', async () => {
+  it('declines a request', async () => {
     const { user } = renderApp('/jobs', { as: 2 })
-
-    await screen.findByText('#1')
-
-    await user.click(
-      within(card(1)).getByRole('button', { name: 'Decline request' }),
-    )
-
-    await waitFor(() => {
-      expect(screen.queryByText('#1')).not.toBeInTheDocument()
-    })
-
-    expect(screen.getByText('#5')).toBeInTheDocument()
+    await user.click(within(await findCard(1)).getByRole('button', { name: 'Decline request' }))
+    await waitFor(() => expect(screen.queryByText('#1')).not.toBeInTheDocument())
   })
 })

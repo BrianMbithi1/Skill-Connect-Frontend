@@ -59,7 +59,7 @@ function ProfileForm({ profile, onSaved }) {
         <textarea id="b-bio" className="field" rows={3} value={form.bio} onChange={set('bio')} />
       </div>
       <div className="flex items-center gap-3 sm:col-span-2">
-        <button type="submit" className="btn-pine">{profile ? 'Save profile' : 'Create profile'}</button>
+        <button type="submit" className="btn-primary">{profile ? 'Save profile' : 'Create profile'}</button>
         {saved && <span className="text-sm font-bold text-ok">Profile saved</span>}
       </div>
       <div className="sm:col-span-2"><ErrorMessage error={error} /></div>
@@ -96,7 +96,7 @@ function ServiceRow({ service, onChanged }) {
             onChange={(e) => change({ is_active: e.target.checked })}
             aria-label={`${service.name} can be booked`}
           />
-          <span className="relative h-5 w-9 rounded-[3px] bg-rule transition-colors peer-checked:bg-pine after:absolute after:top-0.5 after:left-0.5 after:h-4 after:w-4 after:rounded-[2px] after:bg-card after:transition-transform peer-checked:after:translate-x-4" />
+          <span className="relative h-5 w-9 rounded-[3px] bg-rule transition-colors peer-checked:bg-primary after:absolute after:top-0.5 after:left-0.5 after:h-4 after:w-4 after:rounded-[2px] after:bg-card after:transition-transform peer-checked:after:translate-x-4" />
           {service.is_active ? 'On' : 'Off'}
         </label>
       </div>
@@ -159,7 +159,7 @@ function AddService({ categories, onAdded }) {
         <label htmlFor="s-desc" className="label">Description</label>
         <textarea id="s-desc" className="field" rows={2} value={form.description} onChange={set('description')} />
       </div>
-      <button type="submit" className="btn-berry sm:col-span-2">Add service</button>
+      <button type="submit" className="btn-accent sm:col-span-2">Add service</button>
       <div className="sm:col-span-2"><ErrorMessage error={error} /></div>
     </form>
   )

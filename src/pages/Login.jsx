@@ -41,7 +41,7 @@ export default function Login() {
     <AuthFrame
       eyebrow="Welcome back"
       title="Log in"
-      footer={<>New here? <Link to="/register" className="font-bold text-pine underline">Create an account</Link></>}
+      footer={<>New here? <Link to="/register" className="font-bold text-primary underline">Create an account</Link></>}
     >
       <GoogleButton onCredential={(c) => run(() => googleLogin(c))} onError={setError} />
       <form
@@ -60,7 +60,7 @@ export default function Login() {
           <input id="password" type="password" className="field" autoComplete="current-password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
         </div>
         <ErrorMessage error={error} />
-        <button type="submit" className="btn-pine w-full" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
+        <button type="submit" className="btn-primary w-full" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
       </form>
     </AuthFrame>
   )
