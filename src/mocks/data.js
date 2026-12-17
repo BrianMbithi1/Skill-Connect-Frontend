@@ -1,6 +1,3 @@
-// The fake database used in tests and in mock mode. Everyone's password is "password123".
-// Users: 1 Brian (customer), 2 Juma, 3 Otieno and 4 Wanjiku (providers), 5 Kamau (provider, not approved yet),
-// 6 Stephen (admin), 7 Amina (customer), 8 Joy (new customer with nothing yet).
 const t = (day, hour) => `2026-12-${String(day).padStart(2, '0')}T${String(hour).padStart(2, '0')}:00:00Z`
 const person = (id, full_name, email, role, extra = {}) => ({
   id, full_name, email, role, phone: null, avatar_url: null, auth_provider: 'local', password: 'password123', created_at: t(1, 9), ...extra,
